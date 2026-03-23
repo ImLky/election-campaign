@@ -8,10 +8,147 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* === CSS Variables === */
+    :root {
+      --color-navy: #02254C;
+      --color-red: #C41E3A;
+      --color-red-hover: #A3162C;
+      --color-white: #FFFFFF;
+      --color-dark: #333333;
+      --color-gray: #8C8C8C;
+      --color-light-gray: #F0F0F0;
+      --color-border: #DDDDDD;
+      --color-countdown-bg: #D64545;
+      --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-number: 'Montserrat', sans-serif;
+      --max-width: 960px;
+    }
+
+    /* === Reset === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-main); color: var(--color-dark); background: var(--color-light-gray); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; height: auto; }
+
+    /* === Header === */
+    .header { background: linear-gradient(135deg, var(--color-navy) 0%, #0a3a6e 50%, var(--color-navy) 100%); padding: 24px 0; text-align: center; position: relative; overflow: hidden; }
+    .header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><circle cx="50" cy="30" r="15" fill="%23C41E3A" opacity="0.15"/></svg>') center/200px no-repeat; opacity: 0.3; }
+    .header__inner { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+    .header__title { color: var(--color-white); font-size: 28px; font-weight: 700; letter-spacing: 2px; }
+    .header__separator { margin: 0 12px; opacity: 0.6; }
+
+    /* === Nav === */
+    .nav { background: var(--color-navy); border-top: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
+    .nav__inner { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: center; }
+    .nav__hamburger { display: none; background: none; border: none; color: var(--color-white); font-size: 24px; cursor: pointer; padding: 12px; }
+    .nav__list { display: flex; gap: 0; }
+    .nav__link { display: block; color: var(--color-white); font-size: 14px; font-weight: 600; padding: 14px 20px; transition: background 0.3s; }
+    .nav__link:hover { background: rgba(255,255,255,0.1); }
+    .nav__link--active { background: var(--color-red); }
+    .nav__link--active:hover { background: var(--color-red-hover); }
+
+    /* === Main === */
+    .main { max-width: var(--max-width); margin: 0 auto; background: var(--color-white); }
+    .main__inner { display: grid; grid-template-columns: 1fr 280px; gap: 0; }
+
+    /* === Candidate === */
+    .candidate { padding: 30px; background: var(--color-white); }
+    .candidate__logo { margin-bottom: 20px; }
+    .candidate__logo-first { display: block; font-size: 48px; font-weight: 800; color: var(--color-red); line-height: 1; }
+    .candidate__logo-last { display: block; font-size: 72px; font-weight: 800; color: var(--color-navy); line-height: 1; margin-top: -5px; }
+    .candidate__logo-district { display: block; font-size: 14px; font-weight: 500; color: var(--color-navy); margin-top: 4px; letter-spacing: 1px; }
+    .candidate__photo { margin-bottom: 20px; }
+    .candidate__photo-placeholder { width: 100%; max-width: 450px; height: 550px; background: linear-gradient(135deg, #e8edf2 0%, #d1d9e6 50%, #bcc5d3 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--color-gray); font-size: 18px; border: 2px dashed var(--color-border); }
+    .candidate__photo-size { font-size: 14px; margin-top: 8px; opacity: 0.7; }
+    .candidate__slogan { font-size: 20px; font-weight: 700; font-style: italic; color: var(--color-navy); margin-top: 16px; }
+
+    /* === Sidebar === */
+    .sidebar { padding: 20px; background: var(--color-white); border-left: 1px solid var(--color-border); }
+    .sidebar__cta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .btn { display: block; text-align: center; padding: 12px 24px; border-radius: 3px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: background 0.3s; }
+    .btn--cta { background: var(--color-red); color: var(--color-white); }
+    .btn--cta:hover { background: var(--color-red-hover); }
+    .sidebar__widget { padding: 16px 0; border-top: 1px solid var(--color-border); }
+    .sidebar__title { font-size: 14px; font-weight: 600; color: var(--color-dark); margin-bottom: 10px; }
+    .sidebar__sns { display: flex; gap: 10px; }
+    .sns-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 4px; font-size: 18px; font-weight: 700; transition: opacity 0.3s; }
+    .sns-icon:hover { opacity: 0.8; }
+    .sns-icon--facebook { background: #1877F2; color: var(--color-white); }
+    .sns-icon--instagram { background: #E4405F; color: var(--color-white); }
+
+    /* === Countdown === */
+    .sidebar__countdown { background: var(--color-countdown-bg); color: var(--color-white); padding: 20px; text-align: center; border-radius: 4px; margin: 16px 0; }
+    .sidebar__countdown-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--color-white); }
+    .sidebar__countdown-number { font-family: var(--font-number); font-size: 48px; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+    .sidebar__countdown-date { font-size: 14px; opacity: 0.9; }
+    .sidebar__countdown-msg { font-size: 13px; margin-top: 6px; opacity: 0.8; }
+
+    /* === Poll === */
+    .sidebar__poll-question { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--color-dark); }
+    .poll-form { display: flex; flex-direction: column; gap: 8px; }
+    .poll-option { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; padding: 6px 0; }
+    .poll-option input[type="radio"] { accent-color: var(--color-red); }
+    .btn--poll { background: var(--color-navy); color: var(--color-white); font-size: 14px; padding: 10px 16px; margin-top: 8px; }
+    .btn--poll:hover { background: #03366b; }
+    .poll-result { margin-top: 12px; }
+    .poll-bar { margin-bottom: 8px; }
+    .poll-bar__label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .poll-bar__track { height: 20px; background: var(--color-light-gray); border-radius: 10px; overflow: hidden; }
+    .poll-bar__fill { height: 100%; background: var(--color-red); border-radius: 10px; transition: width 0.8s ease; }
+
+    /* === Quote === */
+    .quote-band { background: var(--color-light-gray); padding: 24px 30px; text-align: center; border-top: 1px solid var(--color-border); }
+    .quote-band__text { font-size: 18px; font-style: italic; color: var(--color-gray); font-weight: 400; }
+
+    /* === Issues === */
+    .issues { padding: 50px 20px; max-width: var(--max-width); margin: 0 auto; }
+    .section-title { text-align: center; font-size: 28px; font-weight: 700; color: var(--color-navy); margin-bottom: 36px; }
+    .issues__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .issue-card { background: var(--color-white); padding: 28px 20px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+    .issue-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .issue-card__icon { font-size: 40px; margin-bottom: 12px; }
+    .issue-card__title { font-size: 18px; font-weight: 700; color: var(--color-navy); margin-bottom: 8px; }
+    .issue-card__desc { font-size: 14px; color: var(--color-gray); line-height: 1.6; }
+
+    /* === Footer === */
+    .footer { background: var(--color-navy); color: var(--color-white); padding: 30px 20px; text-align: center; }
+    .footer__inner { max-width: var(--max-width); margin: 0 auto; }
+    .footer__sns { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; }
+    .sns-icon--footer { background: rgba(255,255,255,0.2); color: var(--color-white); }
+    .sns-icon--footer:hover { background: rgba(255,255,255,0.3); }
+    .footer__legal { font-size: 12px; opacity: 0.7; margin-bottom: 8px; }
+    .footer__address { font-size: 13px; opacity: 0.8; margin-bottom: 8px; }
+    .footer__copyright { font-size: 12px; opacity: 0.6; }
+
+    /* === Mobile === */
+    @media (max-width: 767px) {
+      .header__title { font-size: 20px; }
+      .nav__inner { justify-content: space-between; }
+      .nav__hamburger { display: block; }
+      .nav__list { display: none; flex-direction: column; width: 100%; position: absolute; top: 100%; left: 0; background: var(--color-navy); z-index: 99; }
+      .nav__list--open { display: flex; }
+      .nav__link { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+      .main__inner { grid-template-columns: 1fr; }
+      .sidebar { border-left: none; border-top: 1px solid var(--color-border); }
+      .candidate__logo-first { font-size: 36px; }
+      .candidate__logo-last { font-size: 52px; }
+      .candidate__photo-placeholder { height: 400px; }
+      .issues__grid { grid-template-columns: 1fr; }
+      .sidebar__countdown-number { font-size: 36px; }
+    }
+
+    /* === Tablet === */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .main__inner { grid-template-columns: 1fr 240px; }
+      .issues__grid { grid-template-columns: repeat(2, 1fr); }
+      .candidate__logo-last { font-size: 56px; }
+    }
+  </style>
 </head>
 <body>
-  <!-- S-001: 헤더 + 태극기 배경 -->
+  <!-- S-001: 헤더 -->
   <header class="header">
     <div class="header__inner">
       <h1 class="header__title">홍길동 <span class="header__separator">|</span> 제1선거구 후보</h1>
@@ -36,8 +173,7 @@
   <!-- S-002: 메인 영역 (2컬럼) -->
   <main class="main">
     <div class="main__inner">
-
-      <!-- 좌측: 후보자 영역 -->
+      <!-- 좌측: 후보자 -->
       <section class="candidate" id="about">
         <div class="candidate__logo">
           <span class="candidate__logo-first">홍</span>
@@ -55,14 +191,11 @@
 
       <!-- 우측: 사이드바 -->
       <aside class="sidebar">
-        <!-- CTA 버튼 -->
         <div class="sidebar__cta">
           <a href="#support" class="btn btn--cta">응원하기</a>
           <a href="#volunteer" class="btn btn--cta">자원봉사</a>
           <a href="#contact" class="btn btn--cta">연락하기</a>
         </div>
-
-        <!-- SNS 연결 -->
         <div class="sidebar__widget">
           <h3 class="sidebar__title">SNS 연결</h3>
           <div class="sidebar__sns">
@@ -70,46 +203,32 @@
             <a href="#" class="sns-icon sns-icon--instagram" aria-label="Instagram">📷</a>
           </div>
         </div>
-
-        <!-- D-day 카운트다운 -->
         <div class="sidebar__widget sidebar__countdown">
           <h3 class="sidebar__countdown-label">선거일까지</h3>
           <div class="sidebar__countdown-number" id="dday">D-00</div>
-          <p class="sidebar__countdown-date" id="electionDate">2026.04.08 (수)</p>
+          <p class="sidebar__countdown-date">2026.04.08 (수)</p>
           <p class="sidebar__countdown-msg">투표해주세요!</p>
         </div>
-
-        <!-- 설문조사 -->
         <div class="sidebar__widget sidebar__poll">
           <h3 class="sidebar__title">설문조사</h3>
           <p class="sidebar__poll-question">이번 선거에서 가장 중요한 이슈는?</p>
           <form id="pollForm" class="poll-form">
-            <label class="poll-option">
-              <input type="radio" name="issue" value="economy"> 경제 활성화
-            </label>
-            <label class="poll-option">
-              <input type="radio" name="issue" value="education"> 교육 개선
-            </label>
-            <label class="poll-option">
-              <input type="radio" name="issue" value="welfare"> 의료/복지
-            </label>
-            <label class="poll-option">
-              <input type="radio" name="issue" value="environment"> 환경/교통
-            </label>
+            <label class="poll-option"><input type="radio" name="issue" value="economy"> 경제 활성화</label>
+            <label class="poll-option"><input type="radio" name="issue" value="education"> 교육 개선</label>
+            <label class="poll-option"><input type="radio" name="issue" value="welfare"> 의료/복지</label>
+            <label class="poll-option"><input type="radio" name="issue" value="environment"> 환경/교통</label>
             <button type="submit" class="btn btn--poll">투표하기</button>
           </form>
           <div id="pollResult" class="poll-result" style="display:none;"></div>
         </div>
       </aside>
     </div>
-
-    <!-- 인용구 밴드 -->
     <div class="quote-band">
       <p class="quote-band__text">"주민이 원하는 변화를 만드는 일꾼이 필요합니다"</p>
     </div>
   </main>
 
-  <!-- S-003: 공약 섹션 -->
+  <!-- S-003: 공약 -->
   <section class="issues" id="issues">
     <div class="issues__inner">
       <h2 class="section-title">핵심 공약</h2>
@@ -156,6 +275,78 @@
     </div>
   </footer>
 
-  <script src="js/script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      initHamburgerMenu();
+      initDdayCountdown('2026-04-08');
+      initPoll();
+      initScrollSpy();
+    });
+
+    function initHamburgerMenu() {
+      var hamburger = document.getElementById('hamburger');
+      var navList = document.getElementById('navList');
+      if (!hamburger || !navList) return;
+      hamburger.addEventListener('click', function () { navList.classList.toggle('nav__list--open'); });
+      navList.addEventListener('click', function (e) { if (e.target.classList.contains('nav__link')) navList.classList.remove('nav__list--open'); });
+    }
+
+    function initDdayCountdown(electionDateStr) {
+      var el = document.getElementById('dday');
+      if (!el) return;
+      var today = new Date(); today.setHours(0,0,0,0);
+      var election = new Date(electionDateStr); election.setHours(0,0,0,0);
+      var diff = Math.ceil((election - today) / (1000*60*60*24));
+      if (diff > 0) { el.textContent = 'D-' + diff; }
+      else if (diff === 0) { el.textContent = 'D-DAY'; var m = el.parentElement.querySelector('.sidebar__countdown-msg'); if(m) m.textContent = '오늘이 투표일입니다!'; }
+      else { el.textContent = 'D+' + Math.abs(diff); var m2 = el.parentElement.querySelector('.sidebar__countdown-msg'); if(m2) m2.textContent = '선거가 종료되었습니다'; }
+    }
+
+    function initPoll() {
+      var form = document.getElementById('pollForm');
+      var resultDiv = document.getElementById('pollResult');
+      if (!form || !resultDiv) return;
+      if (localStorage.getItem('election_poll_voted')) { showPollResult(resultDiv, form); return; }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var sel = form.querySelector('input[name="issue"]:checked');
+        if (!sel) return;
+        var data = JSON.parse(localStorage.getItem('election_poll_data') || '{}');
+        data[sel.value] = (data[sel.value] || 0) + 1;
+        localStorage.setItem('election_poll_data', JSON.stringify(data));
+        localStorage.setItem('election_poll_voted', 'true');
+        showPollResult(resultDiv, form);
+      });
+    }
+
+    function showPollResult(resultDiv, form) {
+      var data = JSON.parse(localStorage.getItem('election_poll_data') || '{}');
+      var labels = { economy:'경제 활성화', education:'교육 개선', welfare:'의료/복지', environment:'환경/교통' };
+      var total = Object.values(data).reduce(function(s,v){return s+v;}, 0) || 1;
+      var html = '';
+      Object.keys(labels).forEach(function(key) {
+        var pct = Math.round(((data[key]||0)/total)*100);
+        html += '<div class="poll-bar"><div class="poll-bar__label"><span>'+labels[key]+'</span><span>'+pct+'%</span></div><div class="poll-bar__track"><div class="poll-bar__fill" style="width:'+pct+'%"></div></div></div>';
+      });
+      form.style.display = 'none';
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = html;
+    }
+
+    function initScrollSpy() {
+      var sections = document.querySelectorAll('section[id], footer[id]');
+      var links = document.querySelectorAll('.nav__link');
+      if (!sections.length || !links.length) return;
+      window.addEventListener('scroll', function () {
+        var pos = window.scrollY + 100;
+        sections.forEach(function(sec) {
+          var id = sec.getAttribute('id');
+          if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+            links.forEach(function(l) { l.classList.remove('nav__link--active'); if(l.getAttribute('href')==='#'+id) l.classList.add('nav__link--active'); });
+          }
+        });
+      });
+    }
+  </script>
 </body>
 </html>
