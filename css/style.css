@@ -1,0 +1,603 @@
+/* ========================================
+   선거 후보자 웹페이지 - 스타일시트
+   참고: Phil Juarez for Will County Board
+   ======================================== */
+
+/* === CSS Variables === */
+:root {
+  --color-navy: #02254C;
+  --color-red: #C41E3A;
+  --color-red-hover: #A3162C;
+  --color-white: #FFFFFF;
+  --color-dark: #333333;
+  --color-gray: #8C8C8C;
+  --color-light-gray: #F0F0F0;
+  --color-border: #DDDDDD;
+  --color-countdown-bg: #D64545;
+
+  --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-number: 'Montserrat', sans-serif;
+
+  --max-width: 960px;
+}
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-dark);
+  background: var(--color-light-gray);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* === S-001: 헤더 === */
+.header {
+  background: linear-gradient(135deg, var(--color-navy) 0%, #0a3a6e 50%, var(--color-navy) 100%);
+  padding: 24px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60"><circle cx="50" cy="30" r="15" fill="%23C41E3A" opacity="0.15"/></svg>') center/200px no-repeat;
+  opacity: 0.3;
+}
+
+.header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.header__title {
+  color: var(--color-white);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.header__separator {
+  margin: 0 12px;
+  opacity: 0.6;
+}
+
+/* === 네비게이션 === */
+.nav {
+  background: var(--color-navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 12px;
+}
+
+.nav__list {
+  display: flex;
+  gap: 0;
+}
+
+.nav__link {
+  display: block;
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 20px;
+  transition: background 0.3s;
+}
+
+.nav__link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav__link--active {
+  background: var(--color-red);
+}
+
+.nav__link--active:hover {
+  background: var(--color-red-hover);
+}
+
+/* === S-002: 메인 영역 === */
+.main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: var(--color-white);
+}
+
+.main__inner {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 0;
+}
+
+/* === 후보자 영역 (좌측) === */
+.candidate {
+  padding: 30px;
+  background: var(--color-white);
+}
+
+.candidate__logo {
+  margin-bottom: 20px;
+}
+
+.candidate__logo-first {
+  display: block;
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--color-red);
+  line-height: 1;
+}
+
+.candidate__logo-last {
+  display: block;
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--color-navy);
+  line-height: 1;
+  margin-top: -5px;
+}
+
+.candidate__logo-district {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.candidate__photo {
+  margin-bottom: 20px;
+}
+
+.candidate__photo-placeholder {
+  width: 100%;
+  max-width: 450px;
+  height: 550px;
+  background: linear-gradient(135deg, #e8edf2 0%, #d1d9e6 50%, #bcc5d3 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray);
+  font-size: 18px;
+  border: 2px dashed var(--color-border);
+  position: relative;
+}
+
+.candidate__photo-size {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.candidate__slogan {
+  font-size: 20px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--color-navy);
+  margin-top: 16px;
+}
+
+/* === 사이드바 (우측) === */
+.sidebar {
+  padding: 20px;
+  background: var(--color-white);
+  border-left: 1px solid var(--color-border);
+}
+
+.sidebar__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  padding: 12px 24px;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+}
+
+.btn--cta {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.btn--cta:hover {
+  background: var(--color-red-hover);
+}
+
+.sidebar__widget {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.sidebar__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 10px;
+}
+
+.sidebar__sns {
+  display: flex;
+  gap: 10px;
+}
+
+.sns-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: opacity 0.3s;
+}
+
+.sns-icon:hover {
+  opacity: 0.8;
+}
+
+.sns-icon--facebook {
+  background: #1877F2;
+  color: var(--color-white);
+}
+
+.sns-icon--instagram {
+  background: #E4405F;
+  color: var(--color-white);
+}
+
+/* === D-day 카운트다운 === */
+.sidebar__countdown {
+  background: var(--color-countdown-bg);
+  color: var(--color-white);
+  padding: 20px;
+  text-align: center;
+  border-radius: 4px;
+  margin: 16px 0;
+}
+
+.sidebar__countdown-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-white);
+}
+
+.sidebar__countdown-number {
+  font-family: var(--font-number);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.sidebar__countdown-date {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.sidebar__countdown-msg {
+  font-size: 13px;
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* === 설문조사 === */
+.sidebar__poll-question {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--color-dark);
+}
+
+.poll-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poll-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.poll-option input[type="radio"] {
+  accent-color: var(--color-red);
+}
+
+.btn--poll {
+  background: var(--color-navy);
+  color: var(--color-white);
+  font-size: 14px;
+  padding: 10px 16px;
+  margin-top: 8px;
+}
+
+.btn--poll:hover {
+  background: #03366b;
+}
+
+.poll-result {
+  margin-top: 12px;
+}
+
+.poll-bar {
+  margin-bottom: 8px;
+}
+
+.poll-bar__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.poll-bar__track {
+  height: 20px;
+  background: var(--color-light-gray);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.poll-bar__fill {
+  height: 100%;
+  background: var(--color-red);
+  border-radius: 10px;
+  transition: width 0.8s ease;
+}
+
+/* === 인용구 밴드 === */
+.quote-band {
+  background: var(--color-light-gray);
+  padding: 24px 30px;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+
+.quote-band__text {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--color-gray);
+  font-weight: 400;
+}
+
+/* === 공약 섹션 === */
+.issues {
+  padding: 50px 20px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 36px;
+}
+
+.issues__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.issue-card {
+  background: var(--color-white);
+  padding: 28px 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.issue-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.issue-card__icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.issue-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.issue-card__desc {
+  font-size: 14px;
+  color: var(--color-gray);
+  line-height: 1.6;
+}
+
+/* === Footer === */
+.footer {
+  background: var(--color-navy);
+  color: var(--color-white);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.footer__sns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sns-icon--footer {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+.sns-icon--footer:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.footer__legal {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 8px;
+}
+
+.footer__address {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.footer__copyright {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* === Mobile 반응형 === */
+@media (max-width: 767px) {
+  .header__title {
+    font-size: 20px;
+  }
+
+  .nav__inner {
+    justify-content: space-between;
+  }
+
+  .nav__hamburger {
+    display: block;
+  }
+
+  .nav__list {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--color-navy);
+    z-index: 99;
+  }
+
+  .nav__list--open {
+    display: flex;
+  }
+
+  .nav__link {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .main__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .candidate__logo-first {
+    font-size: 36px;
+  }
+
+  .candidate__logo-last {
+    font-size: 52px;
+  }
+
+  .candidate__photo-placeholder {
+    height: 400px;
+  }
+
+  .issues__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar__countdown-number {
+    font-size: 36px;
+  }
+}
+
+/* === Tablet 반응형 === */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main__inner {
+    grid-template-columns: 1fr 240px;
+  }
+
+  .issues__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .candidate__logo-last {
+    font-size: 56px;
+  }
+}

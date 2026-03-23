@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | 제1선거구 후보</title>
+  <meta name="description" content="홍길동 제1선거구 후보 - 지역을 위해 싸우겠습니다">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- S-001: 헤더 + 태극기 배경 -->
+  <header class="header">
+    <div class="header__inner">
+      <h1 class="header__title">홍길동 <span class="header__separator">|</span> 제1선거구 후보</h1>
+    </div>
+  </header>
+
+  <!-- 네비게이션 -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">☰</button>
+      <ul class="nav__list" id="navList">
+        <li><a href="#about" class="nav__link">소개</a></li>
+        <li><a href="#issues" class="nav__link">공약</a></li>
+        <li><a href="#events" class="nav__link">활동</a></li>
+        <li><a href="#support" class="nav__link">응원하기</a></li>
+        <li><a href="#voting" class="nav__link">투표안내</a></li>
+        <li><a href="#contact" class="nav__link nav__link--active">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- S-002: 메인 영역 (2컬럼) -->
+  <main class="main">
+    <div class="main__inner">
+
+      <!-- 좌측: 후보자 영역 -->
+      <section class="candidate" id="about">
+        <div class="candidate__logo">
+          <span class="candidate__logo-first">홍</span>
+          <span class="candidate__logo-last">길동</span>
+          <span class="candidate__logo-district">for 제1선거구 DISTRICT 1</span>
+        </div>
+        <div class="candidate__photo">
+          <div class="candidate__photo-placeholder">
+            <span>후보자 사진</span>
+            <span class="candidate__photo-size">450 × 550</span>
+          </div>
+        </div>
+        <p class="candidate__slogan">"지역을 위해 싸우겠습니다"</p>
+      </section>
+
+      <!-- 우측: 사이드바 -->
+      <aside class="sidebar">
+        <!-- CTA 버튼 -->
+        <div class="sidebar__cta">
+          <a href="#support" class="btn btn--cta">응원하기</a>
+          <a href="#volunteer" class="btn btn--cta">자원봉사</a>
+          <a href="#contact" class="btn btn--cta">연락하기</a>
+        </div>
+
+        <!-- SNS 연결 -->
+        <div class="sidebar__widget">
+          <h3 class="sidebar__title">SNS 연결</h3>
+          <div class="sidebar__sns">
+            <a href="#" class="sns-icon sns-icon--facebook" aria-label="Facebook">f</a>
+            <a href="#" class="sns-icon sns-icon--instagram" aria-label="Instagram">📷</a>
+          </div>
+        </div>
+
+        <!-- D-day 카운트다운 -->
+        <div class="sidebar__widget sidebar__countdown">
+          <h3 class="sidebar__countdown-label">선거일까지</h3>
+          <div class="sidebar__countdown-number" id="dday">D-00</div>
+          <p class="sidebar__countdown-date" id="electionDate">2026.04.08 (수)</p>
+          <p class="sidebar__countdown-msg">투표해주세요!</p>
+        </div>
+
+        <!-- 설문조사 -->
+        <div class="sidebar__widget sidebar__poll">
+          <h3 class="sidebar__title">설문조사</h3>
+          <p class="sidebar__poll-question">이번 선거에서 가장 중요한 이슈는?</p>
+          <form id="pollForm" class="poll-form">
+            <label class="poll-option">
+              <input type="radio" name="issue" value="economy"> 경제 활성화
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="issue" value="education"> 교육 개선
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="issue" value="welfare"> 의료/복지
+            </label>
+            <label class="poll-option">
+              <input type="radio" name="issue" value="environment"> 환경/교통
+            </label>
+            <button type="submit" class="btn btn--poll">투표하기</button>
+          </form>
+          <div id="pollResult" class="poll-result" style="display:none;"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 인용구 밴드 -->
+    <div class="quote-band">
+      <p class="quote-band__text">"주민이 원하는 변화를 만드는 일꾼이 필요합니다"</p>
+    </div>
+  </main>
+
+  <!-- S-003: 공약 섹션 -->
+  <section class="issues" id="issues">
+    <div class="issues__inner">
+      <h2 class="section-title">핵심 공약</h2>
+      <div class="issues__grid">
+        <div class="issue-card">
+          <div class="issue-card__icon">📚</div>
+          <h3 class="issue-card__title">교육 혁신</h3>
+          <p class="issue-card__desc">지역 학교 시설 현대화 및 방과 후 프로그램 확대로 교육 격차를 해소합니다.</p>
+        </div>
+        <div class="issue-card">
+          <div class="issue-card__icon">💰</div>
+          <h3 class="issue-card__title">경제 활성화</h3>
+          <p class="issue-card__desc">소상공인 지원 강화 및 지역 특화 산업 육성으로 일자리를 만듭니다.</p>
+        </div>
+        <div class="issue-card">
+          <div class="issue-card__icon">🏥</div>
+          <h3 class="issue-card__title">의료 복지</h3>
+          <p class="issue-card__desc">공공 의료 인프라 확충 및 어르신 돌봄 서비스를 강화합니다.</p>
+        </div>
+        <div class="issue-card">
+          <div class="issue-card__icon">🌿</div>
+          <h3 class="issue-card__title">환경 보전</h3>
+          <p class="issue-card__desc">도시 녹지 공간 확대 및 미세먼지 저감 대책을 추진합니다.</p>
+        </div>
+        <div class="issue-card">
+          <div class="issue-card__icon">🚌</div>
+          <h3 class="issue-card__title">교통 개선</h3>
+          <p class="issue-card__desc">대중교통 노선 확대 및 주차 문제 해결로 주민 편의를 높입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S-004: Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__sns">
+        <a href="#" class="sns-icon sns-icon--footer" aria-label="Facebook">f</a>
+        <a href="#" class="sns-icon sns-icon--footer" aria-label="Instagram">📷</a>
+      </div>
+      <p class="footer__legal">이 광고는 후보자 본인이 제작하고 비용을 부담했습니다.</p>
+      <p class="footer__address">선거사무소: 충남 서산시 ○○로 123</p>
+      <p class="footer__copyright">© 2026 홍길동 선거캠프. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
